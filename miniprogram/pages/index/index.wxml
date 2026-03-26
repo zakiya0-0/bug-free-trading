@@ -1,0 +1,25 @@
+<view style="padding: 20px;">
+  <view style="margin-bottom: 30px;">
+    <text style="font-size: 20px; font-weight: bold;">今日冰箱健康度：优</text>
+  </view>
+
+  <view style="display: flex; flex-direction: column; gap: 10px;">
+    <block wx:for="{{foodList}}" wx:key="name">
+      
+      <view bindtap="eatFood" data-index="{{index}}" style="background-color: white; padding: 15px; border-radius: 12px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+        
+        <view>
+          <view style="font-size: 16px; font-weight: bold; color: #333;">{{item.name}}</view>
+          <view style="font-size: 12px; color: #999; margin-top: 4px;">{{item.date}}</view>
+        </view>
+
+        <view style="font-size: 10px; padding: 2px 8px; border-radius: 20px; {{item.urgent ? 'background-color: #FFEBEE; color: #F44336;' : 'background-color: #FFF3E0; color: #FFA500;'}}">
+          {{item.urgent ? '🔥 快过期' : '✅ 尚新鲜'}}
+        </view>
+
+      </view>
+    </block>
+  </view>
+
+  <button style="background-color: #FFA500; color: white; margin-top: 50px;" bindtap="addFood">点我添加新食材</button>
+</view>
